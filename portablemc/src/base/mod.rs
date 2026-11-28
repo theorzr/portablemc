@@ -2593,12 +2593,12 @@ fn os_arch() -> Option<&'static str> {
     })
 }
 
-/// Return the default OS version name for rules.
+/// Return the bit-ness (32 or 64) of the architecture the binary has been compiled for.
 #[inline]
 fn os_bits() -> Option<&'static str> {
-    Some(match env::consts::ARCH {
-        "x86" | "arm" => "32",
-        "x86_64" | "aarch64" => "64",
+    Some(match usize::BITS {
+        32 => "32",
+        64 => "64",
         _ => return None
     })
 }
