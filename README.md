@@ -102,6 +102,12 @@ pip install portablemc
 We try to deploy the package to different Linux packaging repositories, some are managed
 by maintainers of the project (first-party) and some by external maintainers (third-party).
 
+#### Debian
+
+![Debian unstable](https://img.shields.io/debian/v/portablemc/unstable?label=debian%20%5Bunstable%5D)
+
+Debian packages will be soon available!
+
 #### Arch Linux
 
 ![AUR Version](https://img.shields.io/aur/version/portablemc)
