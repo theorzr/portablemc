@@ -12,6 +12,7 @@ a Rust crate for developers ~~and bindings for C and Python~~ (yet to come).
   - [Cargo](#cargo)
   - [PyPI](#pypi)
   - [Linux packages](#linux-packages)
+    - [Debian](#debian)
     - [Arch Linux](#arch-linux)
     - [NixOS](#nixos)
 - [Usage](#usage)
