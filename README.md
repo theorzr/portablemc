@@ -165,6 +165,8 @@ The source code is currently tracked using Git and hosted [on GitHub](https://gi
 We also have an official team workspace [on Codeberg.org](https://codeberg.org/portablemc) 
 where we host a mirror of this repository and the first-party packaging sources.
 
+For the debian packaging, it's hosted [on Salsa](https://salsa.debian.org/debian/portablemc).
+
 ### Releasing
 
 Releasing process is mostly managed by GitHub actions, it reacts to new tags being 
