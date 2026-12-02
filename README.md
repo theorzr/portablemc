@@ -104,9 +104,15 @@ by maintainers of the project (first-party) and some by external maintainers (th
 
 #### Debian
 
-![Debian unstable](https://img.shields.io/debian/v/portablemc/unstable?label=debian%20%5Bunstable%5D)
+![Debian testing](https://img.shields.io/debian/v/portablemc/testing?label=debian%20%5Btesting%5D)
 
-Debian packages will be soon available!
+This package is available as a `contrib` component, so you may want to add the contrib
+component if not already done: `apt-add-repository contrib`, 
+then `apt update & apt install portablemc`.
+
+Debian package is new and has been accepted into the testing Debian release, which is 
+currently testing Debian 14 (forky). It would be really appreciated if you test it and
+give feedback about it.
 
 #### Arch Linux
 
