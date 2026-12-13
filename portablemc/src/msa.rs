@@ -705,11 +705,30 @@ impl Database {
             fs::create_dir_all(parent_dir)?;
         }
 
-        let mut rw = File::options()
-            .write(true)
-            .read(true)
-            .create(true)
-            .open(&self.file)?;
+        let mut options = File::options();
+        options.write(true).read(true).create(true);
+
+        // The database holds account tokens: on UNIX, deny any access to "other" users.
+        // On Windows, the file inherits the access control list of its parent directory,
+        // the default location being in the user's AppData, it is normally only
+        // accessible to the user's account.
+        #[cfg(unix)] {
+            use std::os::unix::fs::OpenOptionsExt;
+            options.mode(0o660);
+        }
+
+        let mut rw = options.open(&self.file)?;
+
+        // The mode above only applies to newly created files, an existing file may have
+        // been created with broader permissions, so we remove them.
+        #[cfg(unix)] {
+            use std::os::unix::fs::PermissionsExt;
+            let mut perms = rw.metadata()?.permissions();
+            if perms.mode() & 0o007 != 0 {
+                perms.set_mode(perms.mode() & !0o007);
+                rw.set_permissions(perms)?;
+            }
+        }
 
         let mut data;
 
